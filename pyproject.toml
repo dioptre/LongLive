@@ -1,0 +1,60 @@
+[project]
+name = "longlive-webcam"
+version = "0.1.0"
+description = "Real-time webcam interaction with LongLive video generation"
+requires-python = ">=3.10"
+dependencies = [
+    "opencv-python>=4.9.0.80",
+    "diffusers==0.31.0",
+    "transformers>=4.49.0",
+    "tokenizers>=0.20.3",
+    "accelerate>=1.1.1",
+    "tqdm",
+    "datasets",
+    "imageio",
+    "easydict",
+    "ftfy",
+    "dashscope",
+    "imageio-ffmpeg",
+    "wandb",
+    "omegaconf",
+    "einops",
+    "av==13.1.0",
+    "starlette",
+    "pycocotools",
+    "lmdb",
+    "matplotlib",
+    "sentencepiece",
+    "pydantic==2.10.6",
+    "scikit-image",
+    "huggingface_hub[cli]",
+    "dominate",
+    "nvidia-pyindex",
+    "pycuda",
+    "onnx",
+    "onnxruntime",
+    "onnxscript",
+    "onnxconverter_common",
+    "flask",
+    "flask-socketio",
+    "peft",
+    # PyTorch - installed separately with CUDA support
+    # flash-attn - installed separately
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "black",
+    "ruff",
+]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_backend"
+
+[tool.black]
+line-length = 100
+
+[tool.ruff]
+line-length = 100

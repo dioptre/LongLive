@@ -1,0 +1,45 @@
+# Webcam Real-time Configuration for LongLive
+# Optimized for low-latency interactive generation
+
+# Architecture
+denoising_step_list:
+- 1000
+- 500
+# Reduced from 4 steps to 2 steps for faster inference
+warp_denoising_step: true
+num_frame_per_block: 3
+model_name: Wan2.1-T2V-1.3B
+model_kwargs:
+  local_attn_size: 12
+  timestep_shift: 5.0
+  sink_size: 3
+
+# Inference settings
+data_path: longlive_models/prompts/interactive_example.jsonl
+output_folder: videos/webcam_test
+num_output_frames: 24  # ~1.5 seconds at 16 FPS (reduced for benchmark to avoid OOM)
+use_ema: false
+seed: 42
+num_samples: 1
+save_with_index: true
+switch_frame_indices: 10, 20, 30, 40, 50  # Switch prompts for 6 segments (5 switches needed)
+global_sink: true  # Enable global sink for better long-range consistency
+context_noise: 0
+
+# Model checkpoints
+generator_ckpt: longlive_models/models/longlive_base.pt
+lora_ckpt: longlive_models/models/lora.pt
+
+# LoRA configuration
+adapter:
+  type: "lora"
+  rank: 256
+  alpha: 256
+  dropout: 0.0
+  dtype: "bfloat16"
+  verbose: false
+
+# Webcam settings
+camera_id: 0
+webcam_fps: 16
+webcam_resolution: [480, 832]  # [height, width]
